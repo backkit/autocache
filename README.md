@@ -109,3 +109,7 @@ await autocache.warm('hello', '*') // warms all hello caches
 @todo
 ```
 
+
+## Resolver registration
+
+Export a class from `res/autocache/*.js` that sets `this.name`, implements `async build(id)`, and registers itself with `autocache.use(this)`. Resolvers can set `ttl` in seconds. The service uses the Backkit Redis client. Concurrent reads within one process share an in-flight build for the same key. Call `await autocache.invalidate(name, id)` when the underlying data changes. Wildcard warmup requires the resolver to implement `getIds()`.
